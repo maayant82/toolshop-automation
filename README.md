@@ -22,7 +22,7 @@ toolshop-automation/
 
 ## Setup
 
-Requires Python 3.9+.
+Requires Python 3.9+ (the manual CI workflow uses Python 3.12).
 
 ```bash
 python3 -m venv .venv
@@ -43,11 +43,30 @@ pytest -k password          # tests whose name contains "password"
 ```
 
 On failure, a screenshot and a Playwright trace are saved to `test-results/`.
+In a manual GitHub Actions run, the same files are uploaded as the `test-results`
+artifact of a failed run: open the run in the **Actions** tab and download it from the bottom
+of the page.
+
 Open a trace with:
 
 ```bash
 playwright show-trace test-results/<test-folder>/trace.zip
 ```
+
+## Continuous Integration
+
+The tests are meant to be run **locally** (see [Running the tests](#running-the-tests)).
+
+A GitHub Actions workflow exists in `.github/workflows/tests.yml`, but it runs
+**manually only** (**Actions** tab -> **Tests** -> **Run workflow**), not on push or
+pull request. The reason: practicesoftwaretesting.com uses **Cloudflare bot protection**,
+which blocks requests from GitHub-hosted runners. Instead of the site, the browser gets a
+"Performing security verification / Verify you are human" page (HTTP 403,
+`cf-mitigated: challenge`), so every test times out waiting for the page to load.
+Runs from a home connection are not blocked.
+
+If a test fails in a manual run, traces and screenshots are saved as a downloadable
+artifact for 14 days.
 
 ## Test data
 
