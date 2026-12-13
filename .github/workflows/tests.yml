@@ -1,10 +1,9 @@
 name: Tests
 
+# Manual runs only. The site blocks GitHub-hosted runners with Cloudflare bot
+# protection, so automatic runs on push / pull request would always fail.
+# See README > Continuous Integration.
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
   workflow_dispatch: # adds a "Run workflow" button in the Actions tab
 
 permissions:
