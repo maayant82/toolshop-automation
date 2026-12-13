@@ -1,5 +1,7 @@
 # Toolshop Automation
 
+[![Tests](https://github.com/maayant82/toolshop-automation/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/maayant82/toolshop-automation/actions/workflows/tests.yml)
+
 UI test automation for the demo shop [practicesoftwaretesting.com](https://practicesoftwaretesting.com/),
 built with **Python**, **Playwright** and **pytest**, using the **Page Object Model** pattern.
 
@@ -43,11 +45,25 @@ pytest -k password          # tests whose name contains "password"
 ```
 
 On failure, a screenshot and a Playwright trace are saved to `test-results/`.
+In CI (GitHub Actions), the same files are uploaded as the `test-results` artifact
+of a failed run: open the run in the **Actions** tab and download it from the bottom
+of the page.
+
 Open a trace with:
 
 ```bash
 playwright show-trace test-results/<test-folder>/trace.zip
 ```
+
+## Continuous Integration
+
+The workflow in `.github/workflows/tests.yml` runs all tests on GitHub Actions:
+
+- on every push to `main`
+- on every pull request to `main`
+- manually: **Actions** tab -> **Tests** -> **Run workflow**
+
+If a test fails, traces and screenshots are saved as a downloadable artifact for 14 days.
 
 ## Test data
 
