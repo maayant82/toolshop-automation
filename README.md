@@ -155,3 +155,5 @@ server, which rejects it, and a general error appears above the form:
 **Tests:** `test_register_future_date_of_birth` checks the current behavior
 (general error with this text, no field error, the user stays on the register page),
 so any change in this behavior will be noticed.
+
+Created by Maayan
