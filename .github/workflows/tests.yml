@@ -23,7 +23,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.9" # same version the tests were written and verified with
+          python-version: "3.12"
           cache: pip
 
       - name: Install Python dependencies

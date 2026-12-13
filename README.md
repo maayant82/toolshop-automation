@@ -24,7 +24,7 @@ toolshop-automation/
 
 ## Setup
 
-Requires Python 3.9+.
+Requires Python 3.9+ (CI runs on Python 3.12).
 
 ```bash
 python3 -m venv .venv
